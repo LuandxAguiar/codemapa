@@ -1,0 +1,16 @@
+{
+  "name": "codemapa",
+  "version": "0.1.0",
+  "description": "Mapa de arquitetura local para navegar projetos e orientar agentes de código",
+  "type": "module",
+  "bin": {
+    "codemapa": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}
