@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeMapa</title>
+<style>
+:root{color-scheme:dark;--bg:#0b111b;--panel:#111b29;--fg:#f3f7ff;--dim:#a9b9cd;--line:#27374b;--mint:#79e6be;--blue:#9bbdff;font:15px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.top{padding:16px clamp(18px,4vw,64px);border-bottom:1px solid var(--line);font-weight:760;letter-spacing:.04em}.top span{color:var(--mint);font-family:monospace;margin-right:.65rem}
+.hero{padding:40px clamp(18px,4vw,64px) 30px;background:radial-gradient(ellipse at 85% 0%,#173c43 0%,transparent 52%),#101929;border-bottom:1px solid var(--line)}
+h1,h2,h3,p{margin:0;overflow-wrap:anywhere}h1{font-size:clamp(32px,5vw,60px);line-height:1.04;letter-spacing:-.05em}h2{font-size:clamp(24px,3vw,36px);line-height:1.12;letter-spacing:-.035em}h3{font-size:17px}.metrics{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:18px}.metrics strong{color:var(--mint)}.muted,.metrics{color:var(--dim)}
+.shell{display:grid;grid-template-columns:minmax(205px,282px) minmax(0,1fr);gap:28px;padding:28px clamp(18px,4vw,64px);max-width:1600px;margin:auto}
+.sidebar{min-width:0}label{display:block;margin-bottom:6px;color:var(--dim);font-size:.88rem}input{width:100%;padding:10px 12px;background:#0d1725;border:1px solid var(--line);border-radius:8px;margin-bottom:12px}input::placeholder{color:#8da0b9}
+#topics{display:grid;gap:5px;max-height:65vh;overflow:auto;padding:4px}.topic{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:10px;width:100%;overflow-wrap:anywhere}.topic:hover,.topic[aria-current=true]{background:#18283a;border-color:#344d67}.topic[aria-current=true]{color:var(--mint)}.count,code{font-family:ui-monospace,Consolas,monospace}.count{color:var(--dim);font-size:.78rem}
+main{min-width:0}.heading p{margin-top:10px}.paths{color:var(--blue);font-size:.85rem}.sections{display:grid;gap:20px;margin-top:22px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.panel h3{margin-bottom:10px}
+#relations{overflow:auto}canvas{display:block}.links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.small,#more,#moreTopics,.symbol-link{background:#18283a;border:1px solid #344d67;border-radius:7px;padding:5px 9px;overflow-wrap:anywhere;text-align:left}.small:hover,#more:hover,#moreTopics:hover,.symbol-link:hover{color:var(--mint)}.symbol-link{display:block;margin-top:7px}.file-list{display:grid;gap:7px}details{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#0d1725;overflow-wrap:anywhere}summary{cursor:pointer}summary code{color:var(--blue)}ul{margin:8px 0;padding-left:24px}.file-body{color:var(--dim)}#more,#moreTopics{margin-top:10px}.focus{border-color:var(--mint)}[hidden]{display:none!important}
+@media(max-width:720px){.shell{grid-template-columns:1fr;gap:20px}#topics{max-height:200px}.hero{padding-top:28px;padding-bottom:25px}}
+</style>
+</head>
+<body>
+<header class="top"><span aria-hidden="true">⌘</span>CodeMapa</header>
+<div class="hero"><h1 id="project"></h1><div id="metrics" class="metrics"></div></div>
+<div class="shell">
+<aside class="sidebar"><label for="topicSearch">Buscar no projeto</label><input id="topicSearch" type="search" placeholder="Tópico, classe ou arquivo"><nav id="topics" aria-label="Tópicos"></nav><button id="moreTopics" type="button" hidden>Mostrar mais tópicos</button></aside>
+<main>
+<div class="heading"><h2 id="title"></h2><p id="paths" class="paths"></p><p id="description" class="muted" hidden></p></div>
+<div class="sections" id="sections">
+<section class="panel"><h3>Relações entre classes</h3><p id="relationStatus" class="muted"></p><div id="relations"></div></section>
+<section class="panel"><h3>Dependências entre tópicos</h3><p id="dependencyStatus" class="muted"></p><div id="dependencies" class="links"></div></section>
+<section class="panel"><h3>Arquivos e símbolos</h3><label for="fileSearch">Filtrar no tópico</label><input id="fileSearch" type="search" placeholder="Ex.: UserService"><p id="fileStatus" class="muted" role="status"></p><div id="files" class="file-list"></div><button id="more" type="button" hidden>Mostrar mais arquivos</button></section>
+</div>
+</main>
+</div>
+<script type="application/json" id="map-data">/* DATA */</script>
+<script>/* APP */</script>
+</body>
+</html>
